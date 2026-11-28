@@ -164,7 +164,21 @@ export default {
     const db = env.yeetpro;
     await initSchema(db);
     const method = request.method;
-    const body = method === 'POST' ? await request.json() : null;
+    let body = null;
+    try {
+      if (method === 'POST') {
+        // Try JSON first
+        try {
+          body = await request.json();
+        } catch {
+          // Fall back to form data
+          const formData = await request.formData();
+          body = Object.fromEntries(formData);
+        }
+      }
+    } catch (e) {
+      return this.json({ error: 'bad' }, 400);
+    }
     if (method === 'POST' && !body) return this.json({ error: 'bad' }, 400);
     const { username, email, password, code, reg_token } = body || {};
     if (path === '/api/auth/register' && method === 'POST') return this.register(db, body);

@@ -22,7 +22,19 @@
         <button type="submit">Sign in</button>
       </form>
 
+      <!-- Message display -->
       <div id="msg" class="msg"></div>
+
+      <!-- 2FA section - hidden by default, shown after login if user has TOTP -->
+      <div id="totp-section" style="display:none;">
+        <h2>Enter 2FA code</h2>
+        <form id="totp-form" class="form">
+          <input type="hidden" name="reg_token" id="totp-reg-token"/>
+          <div class="field"><label>2FA code</label><input name="code" required pattern="\d{6}"/></div>
+          <button type="submit">Verify</button>
+        </form>
+        <a href="/login">Back to login</a>
+      </div>
     </div>
   </main>
 
