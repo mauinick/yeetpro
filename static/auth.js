@@ -30,11 +30,9 @@ document.getElementById('login-form')?.addEventListener('submit', async e => {
     document.getElementById('login-form').style.display = 'none';
     document.getElementById('totp-section').style.display = 'block';
     
-    // Show registration form with reg_token
-    const registerForm = document.getElementById('register-form');
-    if (registerForm) {
-      registerForm.style.display = 'none';
-      registerForm.querySelector('[name="reg_token"]').value = d.reg_token;
+    // Store reg_token for later use
+    if (d.reg_token) {
+      document.getElementById('totp-reg-token').value = d.reg_token;
     }
   } else {
     // Password wrong or user not found
