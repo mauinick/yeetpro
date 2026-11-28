@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login — YeetPro</title>
+  <link rel="stylesheet" href="/stylesheet.css"/>
+  <link rel="icon" href="/favicon.ico">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="logo">YeetPro</a>
+    <a href="/login" class="login-link">Login</a>
+  </nav>
+
+  <main>
+    <h1>Sign in</h1>
+    <p>Enter your credentials and 2FA code.</p>
+
+    <!-- login -->
+    <form id="login-form" class="form">
+      <div class="field"><label>Username</label><input name="username" required/></div>
+      <div class="field"><label>Password</label><input name="password" type="password" required/></div>
+      <div class="field" id="code-field" style="display:none">
+        <label>2FA code</label><input name="code" required pattern="\d{6}"/>
+      </div>
+      <button type="submit">Sign in</button>
+    </form>
+
+    <!-- backup -->
+    <h2>Forgot your authenticator?</h2>
+    <form id="backup-form" class="form">
+      <div class="field"><label>Username</label><input name="username" required/></div>
+      <div class="field"><label>Backup code</label><input name="code" required/></div>
+      <button type="submit">Sign in with backup</button>
+    </form>
+
+    <!-- register -->
+    <h2>New? Register</h2>
+    <form id="register-form" class="form">
+      <div class="field"><label>Username</label><input name="username" required/></div>
+      <div class="field"><label>Password</label><input name="password" type="password" required/></div>
+      <button type="submit">Register</button>
+    </form>
+
+    <!-- 2FA enroll -->
+    <div id="enroll" style="display:none">
+      <h2>Set up 2FA</h2>
+      <p>Scan the QR code into your authenticator app (Aegis, Google Authenticator, Authy), then enter the code.</p>
+      <img id="enroll-qr" src="" alt="2FA QR" width="120"/>
+      <p>Manual key: <code id="enroll-secret"></code></p>
+      <form id="enroll-form" class="form">
+        <input type="hidden" name="reg_token" id="enroll-token"/>
+        <div class="field"><label>Test code</label><input name="code" required pattern="\d{6}"/></div>
+        <button type="submit">Verify</button>
+      </form>
+      <a href="/login">Back</a>
+    </div>
+
+    <div id="msg" class="msg"></div>
+    <a href="/" class="back">← Home</a>
+  </main>
+
+  <script src="/auth.js"></script>
+</body>
+</html>

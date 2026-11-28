@@ -1,0 +1,466 @@
+/* Cedar Design System Colors */
+:root {
+    /* Primary Spruce Green */
+    --cdr-spruce-primary: #1f513f;
+    --cdr-spruce-dark: #1a4234;
+    --cdr-spruce-light: #2e6b34;
+    
+    /* Background Colors */
+    --cdr-bg-primary: #fff;
+    --cdr-bg-secondary: #f7f5f3;
+    --cdr-bg-tertiary: #e8e4e1;
+    
+    /* Text Colors */
+    --cdr-text-primary: rgba(46, 46, 43, 0.9);
+    --cdr-text-emphasis: #2e2e2b;
+    --cdr-text-muted: #6b7290;
+    
+    /* Border Colors */
+    --cdr-border-primary: #d5cfc3;
+    --cdr-border-secondary: #c8c2b8;
+    
+    /* Accent Colors */
+    --cdr-success: #2e6b34;
+    --cdr-warning: #d4a017;
+    --cdr-error: #c94c4c;
+    
+    /* Spacing */
+    --cdr-spacing-xs: 8px;
+    --cdr-spacing-sm: 16px;
+    --cdr-spacing-md: 24px;
+    --cdr-spacing-lg: 40px;
+    --cdr-spacing-xl: 64px;
+    
+    /* Border Radius */
+    --cdr-radius-sm: 4px;
+    --cdr-radius-md: 8px;
+    --cdr-radius-lg: 12px;
+    
+    /* Shadows */
+    --cdr-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --cdr-shadow-md: 0 2px 6px rgba(0, 0, 0, 0.15);
+    --cdr-shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.2);
+    
+    /* Transitions */
+    --cdr-transition-fast: 0.15s ease;
+    --cdr-transition-normal: 0.25s ease;
+    --cdr-transition-slow: 0.35s ease;
+}
+
+/* Reset & Base */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--cdr-bg-primary);
+    color: var(--cdr-text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+a {
+    color: var(--cdr-spruce-primary);
+    text-decoration: none;
+    transition: color var(--cdr-transition-fast);
+}
+
+a:hover {
+    color: var(--cdr-spruce-dark);
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--cdr-spacing-md);
+}
+
+/* Tier 1: Universal Navigation */
+.unav__nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--cdr-bg-primary);
+    border-bottom: 1px solid var(--cdr-border-primary);
+    box-shadow: var(--cdr-shadow-sm);
+}
+
+.unav__list {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: var(--cdr-spacing-sm);
+    padding: var(--cdr-spacing-sm) var(--cdr-spacing-md);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.unav-item__link {
+    display: flex;
+    align-items: center;
+    padding: var(--cdr-spacing-xs) var(--cdr-spacing-sm);
+    color: var(--cdr-text-emphasis);
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: var(--cdr-radius-sm);
+    transition: all var(--cdr-transition-fast);
+}
+
+.unav-item__link:hover,
+.unav-item__link.active {
+    color: var(--cdr-spruce-primary);
+    background: var(--cdr-bg-secondary);
+}
+
+/* Tier 2: Global Navigation */
+.gnav {
+    position: sticky;
+    top: 64px;
+    z-index: 900;
+    background: var(--cdr-bg-secondary);
+    border-bottom: 1px solid var(--cdr-border-primary);
+}
+
+.gnav__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--cdr-spacing-sm) var(--cdr-spacing-md);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.gnav__logo {
+    display: flex;
+    align-items: center;
+    gap: var(--cdr-spacing-xs);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--cdr-text-emphasis);
+}
+
+.gnav__logo:hover {
+    color: var(--cdr-spruce-primary);
+}
+
+#page-title {
+    color: var(--cdr-spruce-primary);
+}
+
+.gnav__icons {
+    display: flex;
+    align-items: center;
+    gap: var(--cdr-spacing-sm);
+}
+
+.gnav__icons a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--cdr-radius-sm);
+    color: var(--cdr-text-muted);
+    transition: all var(--cdr-transition-fast);
+}
+
+.gnav__icons a:hover {
+    color: var(--cdr-spruce-primary);
+    background: var(--cdr-bg-primary);
+}
+
+.gnav__icons svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Tier 3: Site Header */
+.site-header {
+    background: var(--cdr-bg-primary);
+    padding: var(--cdr-spacing-lg) 0;
+    border-bottom: 1px solid var(--cdr-border-primary);
+}
+
+.site-header h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 800;
+    color: var(--cdr-spruce-primary);
+    margin-bottom: var(--cdr-spacing-sm);
+    letter-spacing: -1px;
+}
+
+.ea-nav-icons__grid {
+    display: flex;
+    gap: var(--cdr-spacing-sm);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.ea-nav-icons__link {
+    display: inline-block;
+    padding: var(--cdr-spacing-xs) var(--cdr-spacing-sm);
+    color: var(--cdr-text-emphasis);
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: var(--cdr-radius-sm);
+    transition: all var(--cdr-transition-fast);
+}
+
+.ea-nav-icons__link:hover {
+    color: var(--cdr-spruce-primary);
+    background: var(--cdr-bg-secondary);
+}
+
+/* Main Content */
+.site-main {
+    min-height: calc(100vh - 320px);
+}
+
+/* Hero Section */
+.hero-section {
+    padding: var(--cdr-spacing-xl) 0;
+    background: var(--cdr-bg-secondary);
+    border-bottom: 1px solid var(--cdr-border-primary);
+}
+
+.hero-section .container {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.hero-title {
+    font-size: clamp(36px, 6vw, 56px);
+    font-weight: 800;
+    color: var(--cdr-text-emphasis);
+    margin-bottom: var(--cdr-spacing-sm);
+    line-height: 1.1;
+    letter-spacing: -1px;
+}
+
+.hero-subtitle {
+    font-size: clamp(18px, 2.5vw, 24px);
+    color: var(--cdr-text-muted);
+    margin-bottom: var(--cdr-spacing-lg);
+    line-height: 1.7;
+}
+
+.hero-actions {
+    display: flex;
+    gap: var(--cdr-spacing-sm);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Cedar Design System Buttons */
+.cdr-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--cdr-spacing-xs);
+    padding: var(--cdr-spacing-sm) var(--cdr-spacing-lg);
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: var(--cdr-radius-md);
+    cursor: pointer;
+    transition: all var(--cdr-transition-fast);
+    border: none;
+    text-decoration: none;
+}
+
+.cdr-button__text {
+    line-height: 1;
+}
+
+.cdr-button--primary {
+    background: var(--cdr-spruce-primary);
+    color: white;
+    box-shadow: var(--cdr-shadow-md);
+}
+
+.cdr-button--primary:hover {
+    background: var(--cdr-spruce-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--cdr-shadow-lg);
+}
+
+.cdr-button--secondary {
+    background: var(--cdr-bg-primary);
+    color: var(--cdr-spruce-primary);
+    border: 2px solid var(--cdr-spruce-primary);
+}
+
+.cdr-button--secondary:hover {
+    background: var(--cdr-spruce-primary);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Features Section */
+.features-section {
+    padding: var(--cdr-spacing-xl) 0;
+}
+
+.section-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--cdr-text-emphasis);
+    text-align: center;
+    margin-bottom: var(--cdr-spacing-lg);
+}
+
+/* Cedar Design System Cards */
+.cdr-card_15-5-1 {
+    background: var(--cdr-bg-primary);
+    border: 1px solid var(--cdr-border-primary);
+    border-radius: var(--cdr-radius-lg);
+    overflow: hidden;
+    transition: all var(--cdr-transition-normal);
+}
+
+.feature-card {
+    padding: var(--cdr-spacing-lg);
+}
+
+.feature-card:hover {
+    border-color: var(--cdr-spruce-primary);
+    transform: translateY(-4px);
+    box-shadow: var(--cdr-shadow-lg);
+}
+
+.ea-card__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cdr-spacing-sm);
+}
+
+.ea-card__eyebrow {
+    display: inline-block;
+    padding: var(--cdr-spacing-xs) var(--cdr-spacing-sm);
+    background: var(--cdr-bg-secondary);
+    color: var(--cdr-spruce-primary);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-radius: var(--cdr-radius-sm);
+    width: fit-content;
+}
+
+.ea-card__title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--cdr-text-emphasis);
+    margin-bottom: var(--cdr-spacing-xs);
+}
+
+.ea-card__desc {
+    font-size: 15px;
+    color: var(--cdr-text-muted);
+    line-height: 1.6;
+}
+
+/* Grid System */
+.cdr-grid_15-5-1 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--cdr-spacing-md);
+}
+
+.cdr-grid--gutter-medium@xs_15-5-1 {
+    gap: var(--cdr-spacing-md);
+}
+
+.cdr-grid--gutter-medium@sm_15-5-1 {
+    gap: var(--cdr-spacing-md);
+}
+
+.cdr-grid--gutter-large@md_15-5-1 {
+    gap: var(--cdr-spacing-lg);
+}
+
+.cdr-grid--gutter-large@lg_15-5-1 {
+    gap: var(--cdr-spacing-xl);
+}
+
+/* Footer */
+.site-footer {
+    background: var(--cdr-bg-secondary);
+    border-top: 1px solid var(--cdr-border-primary);
+    padding: var(--cdr-spacing-lg) 0;
+    margin-top: auto;
+}
+
+.footer-text {
+    font-size: 14px;
+    color: var(--cdr-text-muted);
+    margin-bottom: var(--cdr-spacing-xs);
+}
+
+.footer-note {
+    font-size: 13px;
+    color: var(--cdr-text-muted);
+    opacity: 0.8;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .unav__list {
+        flex-direction: column;
+        gap: 0;
+        padding: var(--cdr-spacing-xs) var(--cdr-spacing-sm);
+    }
+
+    .unav-item__link {
+        width: 100%;
+        padding: var(--cdr-spacing-xs);
+    }
+
+    .gnav__container {
+        flex-direction: column;
+        gap: var(--cdr-spacing-sm);
+        padding: var(--cdr-spacing-xs) var(--cdr-spacing-sm);
+    }
+
+    .gnav__icons {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .hero-title {
+        font-size: 28px;
+    }
+
+    .hero-subtitle {
+        font-size: 16px;
+    }
+
+    .features-section {
+        padding: var(--cdr-spacing-lg) 0;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Focus states */
+a:focus,
+button:focus {
+    outline: 2px solid var(--cdr-spruce-primary);
+    outline-offset: 2px;
+}

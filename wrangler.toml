@@ -1,0 +1,19 @@
+name = "yeetpro"
+main = "server/index.js"
+compatibility_date = "2026-11-20"
+# workers_dev = false  # Disable for custom domain
+routes = [
+  { pattern = "yeetpro.com/*", zone_name = "yeetpro.com" }
+]
+
+# D1 Database binding (use environment variable for local dev)
+[[d1_databases]]
+binding = "YEETPRO_D1"
+database_name = "yeetpro"
+database_id = "ac1a51a7-2d79-4725-b00f-0848709a2430"
+
+[assets]
+directory = "./static"
+binding = "ASSETS"
+
+[env.yeetpro]

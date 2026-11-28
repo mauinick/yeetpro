@@ -1,0 +1,1 @@
+.story-block{display:grid;gap:3.2rem 6.4rem;grid-template-columns:1fr 1fr}@media (max-width: 1231px){.story-block{grid-template-columns:1fr}}.story-block__media img{border-radius:1.6rem}

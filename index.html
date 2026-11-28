@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YeetPro — Ultra-Lowbudget AI Infrastructure</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Tier 1: Universal Navigation Bar -->
+    <nav class="unav__nav" aria-label="primary">
+        <ul class="unav__list">
+            <li class="unav-item">
+                <a class="unav-item__link active" href="/">
+                    <span class="unav-item__text">Home</span>
+                </a>
+            </li>
+            <li class="unav-item">
+                <a class="unav-item__link" href="/about">
+                    <span class="unav-item__text">About</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Tier 2: Global Navigation with Title and Icons -->
+    <section class="gnav" data-ui="gnav">
+        <div class="gnav__container">
+            <a href="/" class="gnav__logo">YeetPro<span id="page-title"> Home</span></a>
+            
+            <div class="gnav__icons">
+                <a href="/search" aria-label="Search">
+                    <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14z"></path></svg>
+                </a>
+                <a href="/account" aria-label="Account">
+                    <svg viewBox="0 0 24 24"><path d="M12 12a3.5 3.5 0 100-7 3.5 3.5 0 010 7zm6.762 7a7.073 7.073 0 00-13.524 0h13.524zM4 21a1 1 0 01-1-1h-.008a9.08 9.08 0 01.02-.159 9.08 9.08 0 015.454-7.127 5.5 5.5 0 117.068 0A9.08 9.08 0 0121.008 20H21a1 1 0 01-1 1H4z"></path></svg>
+                </a>
+                <a href="/chat" aria-label="Live chat">
+                    <svg viewBox="0 0 24 24"><path d="M21 4a1 1 0 011 1v11a1 1 0 01-1 1h-2.002v2a.999.999 0 01-1.635.771L14 17H3a1 1 0 01-1-1V5a1 1 0 011-1h18zm-1 2H4v9h10.718l2.28 1.879V15H20V6zm-7.5 3a1.5 1.5 0 110 3 1.5 1.5 0 010-3zm-4 0a1.5 1.5 0 110 3 1.5 1.5 0 010-3zm8 0a1.5 1.5 0 110 3 1.5 1.5 0 010-3z"></path></svg>
+                </a>
+                <a href="/location" aria-label="Location">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"></path></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tier 3: Page Title and Sub-navigation -->
+    <header class="site-header">
+        <h1 class="cdr-text_15-5-1 ea-article-grid__heading">YeetPro</h1>
+        <nav aria-label="Category navigation">
+            <ul class="ea-nav-icons__grid ea-sub-nav-links">
+                <li><a href="/blog/news" class="ea-nav-icons__link">News</a></li>
+                <li><a href="/blog/tech" class="ea-nav-icons__link">Tech</a></li>
+                <li><a href="/blog/sports" class="ea-nav-icons__link">Sports</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="site-main">
+        <section id="page-content" role="main">
+            <div class="hero-section">
+                <div class="container">
+                    <h2 class="cdr-text_15-5-1 hero-title">Maxxing Local Hardware for AI</h2>
+                    <p class="cdr-text_15-5-1 hero-subtitle">
+                        Proving that powerful AI doesn't require expensive cloud credits or enterprise licenses.
+                        Running local LLMs on constrained hardware with llama.cpp and optimizing for token efficiency.
+                    </p>
+                    
+                    <div class="hero-actions">
+                        <a href="/blog" class="cdr-button cdr-button--primary">
+                            <span class="cdr-button__text">Explore Blog</span>
+                        </a>
+                        <a href="/about" class="cdr-button cdr-button--secondary">
+                            <span class="cdr-button__text">Learn More</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <section class="features-section">
+                <div class="container">
+                    <h2 class="cdr-text_15-5-1 section-title">What We Build</h2>
+                    <div class="ea-article-grid__sub-grid cdr-grid_15-5-1">
+                        <article class="cdr-card_15-5-1 ea-card feature-card">
+                            <div class="ea-card__content">
+                                <p class="cdr-text_15-5-1 ea-card__eyebrow">Local AI</p>
+                                <h3 class="cdr-text_15-5-1 ea-card__title">No API Keys</h3>
+                                <p class="cdr-text_15-5-1 ea-card__desc">
+                                    Everything runs locally on your machine. No cloud dependencies, no API keys, 
+                                    complete privacy and control.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="cdr-card_15-5-1 ea-card feature-card">
+                            <div class="ea-card__content">
+                                <p class="cdr-text_15-5-1 ea-card__eyebrow">Zero Cost</p>
+                                <h3 class="cdr-text_15-5-1 ea-card__title">Free Forever</h3>
+                                <p class="cdr-text_15-5-1 ea-card__desc">
+                                    Open source tools, no subscriptions, no hidden fees. 
+                                    Everything is free and accessible to everyone.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="cdr-card_15-5-1 ea-card feature-card">
+                            <div class="ea-card__content">
+                                <p class="cdr-text_15-5-1 ea-card__eyebrow">Fast CDN</p>
+                                <h3 class="cdr-text_15-5-1 ea-card__title">Global Speed</h3>
+                                <p class="cdr-text_15-5-1 ea-card__desc">
+                                    Powered by Cloudflare for global speed and reliability. 
+                                    Content served from 200+ locations worldwide.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="cdr-card_15-5-1 ea-card feature-card">
+                            <div class="ea-card__content">
+                                <p class="cdr-text_15-5-1 ea-card__eyebrow">Private Search</p>
+                                <h3 class="cdr-text_15-5-1 ea-card__title">Research Tools</h3>
+                                <p class="cdr-text_15-5-1 ea-card__desc">
+                                    SearxNG + Firecrawl for privacy-respecting web research.
+                                    No paywalls, no API keys you don't control.
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <p class="cdr-text_15-5-1 footer-text">
+                YeetPro — Built with local AI on a budget · &copy; 2026
+            </p>
+            <p class="cdr-text_15-5-1 footer-note">
+                Powered by uQwen3.5-9B-UD-Q5_K_XL · Running on Docker
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
