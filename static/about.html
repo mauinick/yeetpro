@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About — YeetPro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 16px 24px;
+            margin-bottom: 32px;
+        }
+
+        .nav-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a1a;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+        }
+
+        .nav-link {
+            padding: 8px 16px;
+            background-color: #f0f0f0;
+            color: #333;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: background-color 0.2s;
+        }
+
+        .nav-link:hover {
+            background-color: #e0e0e0;
+        }
+
+        .nav-link.logout {
+            background-color: #fee;
+            color: #c00;
+        }
+
+        .nav-link.logout:hover {
+             background-color: #fcc;
+         }
+        
+         /* Logout button */
+         #logout-btn {
+             display: none;
+             padding: 8px 16px;
+             background-color: #fee;
+             color: #c00;
+             border: none;
+             border-radius: 4px;
+             cursor: pointer;
+             font-size: 14px;
+         }
+        
+         #logout-btn:hover {
+             background-color: #fcc;
+         }
+        
+        /* Main Content */
+        main {
+            background: white;
+            padding: 32px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 28px;
+            color: #1a1a1a;
+            margin-bottom: 24px;
+        }
+
+        p {
+            margin-bottom: 16px;
+            line-height: 1.7;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-content">
+            <a href="/" class="logo">YeetPro</a>
+            <div class="nav-links">
+                <a href="/dashboard" class="nav-link">Dashboard</a>
+                <a href="/about" class="nav-link active">About</a>
+                <button id="logout-btn">Logout</button>
+            </div>
+        </div>
+    </nav>
+    
+    <script src="auth.js"></script>
+    
+    <!-- Not signed in message -->
+    <div id="not-signed-in" class="not-signed-in" style="display: none;">
+        <h2>Not Signed In</h2>
+        <p>You must be authenticated to view this page.</p>
+        <a href="/login">Go to Login</a>
+    </div>
+    
+    <!-- Main content (hidden by default) -->
+    <main id="main-content" style="display: none;">
+        <h1>About YeetPro</h1>
+        
+        <p><strong>YeetPro</strong> is a local AI infrastructure management platform designed for developers who want to run powerful AI models without relying on expensive cloud APIs.</p>
+        
+        <p>The project demonstrates that you can build sophisticated AI applications using open-source tools and affordable hardware. Everything runs locally, ensuring complete privacy and zero API costs.</p>
+        
+        <h2 style="margin-top: 32px; margin-bottom: 16px;">Core Principles</h2>
+        
+        <ul style="margin-left: 24px; margin-bottom: 24px;">
+            <li><strong>No API Keys:</strong> Everything runs locally on your machine. No cloud dependencies, no hidden costs.</li>
+            <li><strong>Zero Cost:</strong> Open source tools, no subscriptions, completely free forever.</li>
+            <li><strong>Privacy First:</strong> Your data never leaves your device. Complete control over what you run and how it's used.</li>
+            <li><strong>Fully Customizable:</strong> Build exactly the AI infrastructure you need without vendor lock-in.</li>
+        </ul>
+        
+        <h2 style="margin-top: 32px; margin-bottom: 16px;">Technology Stack</h2>
+        
+        <p>Built with modern, accessible technologies that prioritize performance and simplicity:</p>
+        
+        <ul style="margin-left: 24px; margin-bottom: 24px;">
+            <li><strong>Frontend:</strong> Clean HTML5 with vanilla JavaScript</li>
+            <li><strong>Backend:</strong> Node.js server with Cloudflare Workers</li>
+            <li><strong>Database:</strong> D1 (SQLite-based, managed by Cloudflare)</li>
+            <li><strong>Authentication:</strong> Custom implementation with 2FA support</li>
+        </ul>
+        
+        <h2 style="margin-top: 32px; margin-bottom: 16px;">Getting Started</h2>
+        
+        <p>To access the dashboard and explore the features, please navigate to the login page:</p>
+        
+        <p><strong>Login URL:</strong> <code>/login</code></p>
+        
+        <p style="margin-top: 24px; color: #666;">
+            Built with ❤️ by local AI enthusiasts.
+        </p>
+    </main>
+    
+    <script>
+        // Check authentication
+        (async function() {
+            try {
+                const r = await fetch('/api/auth/me', { credentials: 'include' });
+                if (r.ok) {
+                    document.body.classList.add('authenticated');
+                    document.getElementById('not-signed-in').style.display = 'none';
+                    document.getElementById('main-content').style.display = 'block';
+                } else {
+                    window.location.href = '/login';
+                }
+            } catch(e) {}
+        })();
+    </script>
+</body>
+</html>
