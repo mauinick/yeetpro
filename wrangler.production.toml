@@ -15,3 +15,8 @@ database_id = "ac1a51a7-2d79-4725-b00f-0848709a2430"
 [assets]
 directory = "./static"
 binding = "ASSETS"
+
+# Cloudflare Observability
+[observability]
+logs = { enabled = true, invocation_logs = true }
+traces = { enabled = false }
