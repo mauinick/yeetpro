@@ -162,7 +162,11 @@ export default {
   },
   async handleAuth(request, env, ctx, path) {
     const db = env.yeetpro;
-    await initSchema(db);
+    try {
+      await initSchema(db);
+    } catch (e) {
+      console.error('D1 initialization error:', e);
+    }
     const method = request.method;
     let body = null;
     try {
