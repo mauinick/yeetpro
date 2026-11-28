@@ -115,13 +115,13 @@ export default {
       return new Response(JSON.stringify({ ok: true, service: 'yeetpro' }), { headers: { 'Content-Type': 'application/json' } });
     }
     
-    // Serve static assets via binding (before API routes)
+    // API routes - MUST be checked BEFORE static assets
+    if (path.match(/^\/api\//)) return this.handleAuth(request, env, ctx, path);
+    
+    // Serve static assets via binding
     if (path.startsWith('/')) {
       return env.ASSETS.fetch(request);
     }
-    
-    // API routes
-    if (path.match(/^\/api\//)) return this.handleAuth(request, env, ctx, path);
     
     // Serve static HTML pages
     const staticPages = {
