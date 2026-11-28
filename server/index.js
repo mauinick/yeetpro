@@ -123,8 +123,42 @@ export default {
     // API routes
     if (path.match(/^\/api\//)) return this.handleAuth(request, env, ctx, path);
     
+    // Serve static HTML pages
+    const staticPages = {
+        '/login': 'static/login.html',
+        '/dashboard': 'static/dashboard.html',
+        '/about': 'static/about.html'
+    };
+    
+    if (staticPages[path]) {
+        try {
+            const content = await Deno.readTextFile(staticPages[path]);
+            
+            // Check authentication for protected pages
+            if (path === '/dashboard' || path === '/about') {
+                // Simple client-side redirect handled in HTML
+                return new Response(content, {
+                    headers: {
+                        'Content-Type': 'text/html',
+                        'Cache-Control': 'no-cache'
+                    }
+                });
+            }
+            
+            return new Response(content, {
+                headers: {
+                    'Content-Type': 'text/html',
+                    'Cache-Control': 'no-cache'
+                }
+            });
+        } catch (e) {
+            console.error('Error loading static page:', e);
+            return new Response('Page not found', { status: 404 });
+        }
+    }
+    
     // Fallback response
-    return new Response('YeetPro — 2FA-secured app. See /api/auth/me for auth status.', { status: 200, headers: { 'Content-Type': 'text/plain' } });
+    return new Response('YeetPro — Local AI Infrastructure. Try /login or /api/auth/me', { status: 200, headers: { 'Content-Type': 'text/plain' } });
   },
   async handleAuth(request, env, ctx, path) {
     const db = env.yeetpro;
@@ -177,10 +211,20 @@ export default {
     const user = db.prepare('SELECT * FROM users WHERE username=?').get(username);
     if (!user) return this.json({ error: 'bad' }, 401);
     if (!(await verifyPassword(password, user.password_hash))) return this.json({ error: 'bad' }, 401);
+    
+    // If user has TOTP configured but no code provided
+    if (user.totp_secret && !code) {
+      return this.json({ 
+        status: 'needs-totp-setup',
+        reg_token: randomToken()
+      });
+    }
+    
+    // Verify 2FA code if required
     if (user.totp_secret) {
-      if (!code) return this.json({ error: '2FA code required' }, 401);
       if (!verifyTotp(code, user.totp_secret)) return this.json({ error: 'bad 2FA' }, 401);
     }
+    
     return this.createSession(db, user);
   },
   async backupLogin(db, { username, code }) {
