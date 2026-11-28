@@ -162,11 +162,7 @@ export default {
   },
   async handleAuth(request, env, ctx, path) {
     const db = env.yeetpro;
-    try {
-      await initSchema(db);
-    } catch (e) {
-      console.error('D1 initialization error:', e);
-    }
+    // Schema is initialized via wrangler d1 execute --file=init.sql
     const method = request.method;
     let body = null;
     try {
