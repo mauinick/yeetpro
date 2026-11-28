@@ -1,0 +1,22 @@
+name = "yeetpro"
+main = "server/index.js"
+compatibility_date = "2026-11-20"
+workers_dev = false
+routes = [
+  { pattern = "yeetpro.com/*", zone_name = "yeetpro.com" }
+]
+
+# D1 Database binding
+[[d1_databases]]
+binding = "yeetpro"
+database_name = "yeetpro"
+database_id = "$DATABASE_ID"
+
+[assets]
+directory = "./static"
+binding = "ASSETS"
+
+# Cloudflare Observability
+[observability]
+logs = { enabled = true, invocation_logs = true }
+traces = { enabled = false }
