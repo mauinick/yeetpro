@@ -6,11 +6,11 @@ routes = [
   { pattern = "yeetpro.com/*", zone_name = "yeetpro.com" }
 ]
 
-# D1 Database binding (use environment variable for local dev)
+# D1 Database binding
 [[d1_databases]]
 binding = "yeetpro"
 database_name = "yeetpro"
-database_id = "$DATABASE_ID"
+database_id = "ac1a51a7-2d79-4725-b00f-0848709a2430"
 
 [assets]
 directory = "./static"
