@@ -10,7 +10,7 @@ routes = [
 [[d1_databases]]
 binding = "yeetpro"
 database_name = "yeetpro"
-database_id = "ac1a51a7-2d79-4725-b00f-0848709a2430"
+database_id = "$DATABASE_ID"
 
 [assets]
 directory = "./static"
